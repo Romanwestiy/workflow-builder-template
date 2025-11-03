@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <Provider>
       <AuthProvider>
-        <WorkflowsList />
+        <WorkflowsList limit={3} />
       </AuthProvider>
     </Provider>
   );
