@@ -4,34 +4,39 @@
  */
 export default `import FirecrawlApp from '@mendable/firecrawl-js';
 
-export async function firecrawlStep(input: {
-  apiKey: string;
-  url?: string;
-  query?: string;
-  mode: 'scrape' | 'search';
-  formats?: string[];
+// --- Scrape ---
+
+export async function firecrawlScrapeStep(input: {
+  url: string;
+  formats?: ('markdown' | 'html' | 'rawHtml' | 'links' | 'screenshot')[];
+}) {
+  "use step";
+
+  const firecrawl = new FirecrawlApp({ apiKey: process.env.FIRECRAWL_API_KEY! });
+  const result = await firecrawl.scrape(input.url, {
+    formats: input.formats || ['markdown'],
+  });
+
+  return {
+    markdown: result.markdown,
+    metadata: result.metadata,
+  };
+}
+
+// --- Search ---
+
+export async function firecrawlSearchStep(input: {
+  query: string;
   limit?: number;
 }) {
   "use step";
-  
-  const app = new FirecrawlApp({ apiKey: input.apiKey });
-  
-  if (input.mode === 'scrape' && input.url) {
-    const result = await app.scrape(input.url, {
-      formats: (input.formats as any) || ['markdown'],
-    });
-    return result;
-  }
-  
-  if (input.mode === 'search' && input.query) {
-    const result = await app.search(input.query, {
-      limit: input.limit,
-      scrapeOptions: {
-        formats: (input.formats as any) || ['markdown'],
-      },
-    });
-    return result;
-  }
-  
-  throw new Error(\`Invalid Firecrawl mode: \${input.mode}\`);
+
+  const firecrawl = new FirecrawlApp({ apiKey: process.env.FIRECRAWL_API_KEY! });
+  const result = await firecrawl.search(input.query, {
+    limit: input.limit ? Number(input.limit) : undefined,
+  });
+
+  return {
+    web: result.web,
+  };
 }`;
