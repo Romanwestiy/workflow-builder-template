@@ -314,3 +314,34 @@ A: Absolutely. workflow-builder-template uses Spring Data JPA — any Hibernate-
 
 **Q: Where do I ask more questions?**
 A: Open a GitHub Issue or join our [Discord](https://discord.gg/workflow-builder-template).
+
+
+## Configuration Reference
+
+```yaml
+repo:
+  # Server
+  port: 8080
+  context-path: /api
+
+  # Database
+  database:
+    url: jdbc:postgresql://localhost:5432/workflow-builder-template
+    username: admin
+    password: ${DB_PASSWORD}
+    pool:
+      max-size: 20
+      min-idle: 5
+
+  # Cache
+  cache:
+    provider: redis  # or caffeine
+    ttl-seconds: 300
+    max-entries: 10000
+
+  # Features
+  features:
+    multi-tenant: true
+    audit-log: true
+    api-docs: true
+```
