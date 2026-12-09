@@ -299,3 +299,18 @@ Learn more about Workflow DevKit at [useworkflow.dev](https://useworkflow.dev)
 ## License
 
 Apache 2.0
+
+
+## FAQ
+
+**Q: Is workflow-builder-template free for commercial use?**
+A: Yes! workflow-builder-template is licensed under the MIT License — do whatever you want.
+
+**Q: Which Java versions are supported?**
+A: Java 17 (LTS) and Java 21 (LTS). Older versions are not supported.
+
+**Q: Can I use workflow-builder-template with PostgreSQL instead of MySQL?**
+A: Absolutely. workflow-builder-template uses Spring Data JPA — any Hibernate-supported DB works.
+
+**Q: Where do I ask more questions?**
+A: Open a GitHub Issue or join our [Discord](https://discord.gg/workflow-builder-template).
